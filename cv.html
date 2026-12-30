@@ -34,13 +34,13 @@
       dl { grid-template-columns:1fr; gap:0; }
       dd { margin-bottom:6px; }
     }
-    @page { size:Letter; margin:0.55in 0.65in; }
+    @page { size:Letter; margin:0.5in 0.65in; }
     @media print {
       nav { display:none; }
       body { font-size:10.5pt; line-height:1.36; }
       .page { max-width:none; padding:0; }
       h1 { font-size:21pt; margin-top:0; }
-      h2 { font-size:12pt; margin:11pt 0 4pt; padding-bottom:2pt; break-after:avoid; }
+      h2 { font-size:12pt; margin:9pt 0 4pt; padding-bottom:2pt; break-after:avoid; }
       .head h3 { font-size:10.5pt; line-height:1.36; }
       .entry { margin-bottom:6pt; break-inside:avoid; }
       li { margin:1pt 0; }
@@ -52,7 +52,7 @@
   <main class="page">
     <header>
       <h1>Tanay Panja</h1>
-      <p class="contact"><a href="mailto:tpanja2017@gmail.com">tpanja2017@gmail.com</a> <a href="https://tpanja.github.io">tpanja.github.io</a> <a href="https://github.com/tpanja">github.com/tpanja</a> <a href="https://www.linkedin.com/in/tanaypanja">linkedin.com/in/tanaypanja</a></p>
+      <p class="contact"><a href="mailto:tpanja2017@gmail.com">tpanja2017@gmail.com</a> <a href="https://tpanja.github.io">tpanja.github.io</a> <a href="https://github.com/tpanja">github.com/tpanja</a> <a href="https://www.linkedin.com/in/tanaypanja">linkedin.com/in/tanaypanja</a> <a href="https://scholar.google.com/citations?user=SWyav90AAAAJ">Scholar</a></p>
     </header>
 
     <section>
@@ -64,16 +64,17 @@
       </div>
       <div class="entry">
         <div class="head"><h3>University of Michigan, dual enrollment</h3><span>2023–2026</span></div>
-        <p>GPA 4.0. Numerical Analysis, Differential Equations, Applied Linear Algebra, Multivariable Calculus, and the graduate course Analysis and Modeling of Environmental Data</p>
+        <p>GPA 4.0. Numerical Analysis, Differential Equations, Linear Algebra, graduate Environmental Data Modeling</p>
       </div>
     </section>
 
     <section>
       <h2>Skills</h2>
       <dl>
-        <dt>Languages</dt><dd>Python, Swift, Kotlin, C++, R, Julia, TypeScript, Java</dd>
-        <dt>ML and data</dt><dd>TensorFlow, PyTorch, Core ML, LightGBM, XGBoost, OpenCV</dd>
-        <dt>Platforms</dt><dd>iOS, Android, Raspberry Pi, Arduino, FastAPI, Next.js, PostgreSQL, Firebase, Streamlit</dd>
+        <dt>Languages</dt><dd>Python, C++, Swift, Kotlin, TypeScript, SQL, R, Julia</dd>
+        <dt>ML</dt><dd>PyTorch, TensorFlow/Keras, scikit-learn, LightGBM, Core ML, OpenCV</dd>
+        <dt>Embedded</dt><dd>ESP32-S3, Raspberry Pi, Bluetooth Low Energy, sensor integration</dd>
+        <dt>Tools</dt><dd>iOS, Android, Linux, Docker, Git, PostgreSQL, FastAPI, Next.js, Streamlit</dd>
         <dt>Certification</dt><dd>Emergency Medical Technician, National Registry of EMTs (NREMT), December 2026</dd>
       </dl>
     </section>
@@ -85,39 +86,39 @@
         <p class="sub">Swift, Kotlin, Python. <a href="https://apps.apple.com/us/app/bearbus/id6816175995">App Store</a></p>
         <ul>
           <li>Built and shipped native iOS and Android shuttle tracking apps for Brown, with 500+ downloads.</li>
-          <li>Trained a gradient-boosted arrival model on 2.9M rows. Average error is 2.0 minutes, against 4.6 for the official app (57% lower).</li>
-          <li>Ported the model to Swift and Kotlin so it runs on the phone with no server, matching the Python version to 1e-9.</li>
-          <li>Streamed live bus positions over WebSockets with an arrival estimate for each stop.</li>
+          <li>Trained a gradient-boosted arrival model on 2.9M rows, cutting average error to 2.0 minutes from the official app’s 4.6.</li>
+          <li>Ported it to Swift and Kotlin to run on the phone with no server, matching Python to 1e-9.</li>
         </ul>
       </div>
       <div class="entry">
         <div class="head"><h3>Machine Learning Research Intern, University of Michigan</h3><span>2023–present</span></div>
         <p class="sub">School for Environment and Sustainability, with Dr. Kai Zhu. R, Python, LightGBM, Streamlit</p>
         <ul>
-          <li>Built a 7-day-ahead maple pollen forecast for 15 U.S. stations using weather and satellite data. It reached R² 0.83 on five held-out years, against 0.59 for a persistence baseline.</li>
-          <li>Compared five classifiers for daily pollen levels and deployed the best one in a Streamlit app with national maps. Supported by a MIDAS PODS grant.</li>
-          <li>Developed PhenoWatch, an R Shiny app for climate and plant data, piloted in Michigan high school classrooms.</li>
+          <li>Built 7-day-ahead maple pollen forecasts for 15 U.S. stations from weather and satellite data, reaching R² 0.83 on five held-out years against 0.59 for a persistence baseline.</li>
+          <li>Deployed a Streamlit app with national pollen maps, supported by a MIDAS PODS grant.</li>
+          <li>Developed PhenoWatch, an R Shiny climate and plant data app piloted in high schools.</li>
         </ul>
       </div>
       <div class="entry">
-        <div class="head"><h3>Co-founder, NestMateAI</h3><span>Feb–Aug 2026</span></div>
-        <p class="sub">Next.js, TypeScript, FastAPI, PostgreSQL</p>
+        <div class="head"><h3>Co-founder, NestMateAI</h3><span>2026</span></div>
+        <p class="sub">Python, FastAPI, Next.js, TypeScript, PostgreSQL, Docker</p>
         <ul>
-          <li>Engineered the full-stack platform for an AI agent that places students in multi-bedroom rentals.</li>
-          <li>Won 1st of 28 teams at a University of Michigan AI hackathon, then secured a pilot with a property manager covering 1,400+ beds.</li>
+          <li>Co-built an AI agent and full-stack platform for student rentals, self-hosted in Docker on Linux.</li>
+          <li>Won 1st of 28 teams at a U-M AI hackathon, then secured a pilot covering 1,400+ beds.</li>
         </ul>
       </div>
       <div class="entry">
         <div class="head"><h3>AI/ML Intern, then Mentor, Dartmouth Geisel School of Medicine</h3><span>Summers 2023–2026</span></div>
         <ul>
-          <li>Developed deep learning models for cancer diagnostics from clinical and imaging data, including colorectal cancer survival and ranking of urothelial cells by malignancy.</li>
-          <li>Mentored high school students in the EDIT AI lab in 2025 and 2026.</li>
+          <li>Helped develop a multimodal deep learning pipeline that combines whole-slide images, spatial transcriptomics and tumor data to study colorectal cancer survival.</li>
+          <li>Implemented attention-based multiple instance learning to rank urothelial cells by malignancy.</li>
+          <li>Promoted to mentor in 2025, guiding interns through ML pipelines and code review.</li>
         </ul>
       </div>
       <div class="entry">
         <div class="head"><h3>Biomedical AI Research Intern, Wayne State University</h3><span>2022–2024</span></div>
         <ul>
-          <li>Placed top 5 globally in the Placental Clock DREAM Challenge, predicting placental age from multiomic data with ensemble regression.</li>
+          <li>Placed top 5 globally in the Placental Clock DREAM Challenge, predicting placental age.</li>
           <li>Ranked 7th of 318 teams in Task 2 of the Preterm Birth Prediction DREAM Challenge.</li>
         </ul>
       </div>
@@ -126,36 +127,39 @@
     <section>
       <h2>Projects</h2>
       <div class="entry">
-        <div class="head"><h3>AI-Controlled Aeration for Microbial Fuel Cells</h3><span><a href="https://github.com/tpanja/MFC-RL-Aeration">Code</a></span></div>
+        <div class="head"><h3>AI-Controlled Aeration for Microbial Fuel Cells</h3><span><a href="https://github.com/tpanja/MFC-RL-Aeration">Code</a> 2021–2025</span></div>
         <p class="sub">Python, TensorFlow, keras-rl, Raspberry Pi, Firebase</p>
         <ul>
-          <li>Built a DQN controller that reads voltage, temperature, humidity and pH every 60 seconds and switches an air pump on a physical fuel cell.</li>
-          <li>Raised average voltage 17% and cut aeration time 33% over four months of trials.</li>
+          <li>Built a Raspberry Pi system that reads four sensors, drives an air pump and talks to a control computer over TCP.</li>
+          <li>Trained a DQN agent on the hardware, raising voltage 17% and cutting aeration time 33% in four months of trials.</li>
         </ul>
       </div>
       <div class="entry">
-        <div class="head"><h3>Wren, a throat band that voices dysarthric speech in ALS</h3><span><a href="https://devpost.com/software/fonos-a-throat-band-so-people-with-als-can-be-understood">Devpost</a></span></div>
-        <p class="sub">ESP32-S3, Arduino C++, SwiftUI, Core Bluetooth. Team of four</p>
+        <div class="head"><h3>Wren, a throat band that voices dysarthric speech in ALS</h3><span><a href="https://devpost.com/software/fonos-a-throat-band-so-people-with-als-can-be-understood">Devpost</a> Nov 2026</span></div>
+        <p class="sub">ESP32-S3, C++, SwiftUI. Team of four. Best Hardware Hack, HackPrinceton</p>
         <ul>
-          <li>Built a wearable that streams a contact microphone and two piezo sensors over Bluetooth to an iPhone app, which speaks the user’s words in their own voice.</li>
-          <li>Won Best Hardware Hack at HackPrinceton, Fall 2026.</li>
+          <li>Wrote C++ firmware sampling at 8 kHz and 1 kHz and streaming 10 ms frames over custom BLE.</li>
+          <li>Built a real-time dysarthric speech recognizer with voicing detection and pitch tracking.</li>
         </ul>
       </div>
       <div class="entry">
         <div class="head"><h3>Dementia AI</h3><span><a href="https://github.com/tpanja/Dementia-AI">Code</a></span></div>
-        <p class="sub">Swift, SwiftUI, Core ML, Create ML</p>
+        <p class="sub">Swift, Core ML, scikit-learn, TensorFlow</p>
         <ul>
-          <li>Built an iPad research prototype that scores a photographed Clock Drawing Test from 0 to 5 offline, using an 83 KB model.</li>
+          <li>Built an iPad research prototype that scores a Clock Drawing Test photo from 0 to 5 on the device.</li>
+          <li>Compared Create ML, scikit-learn and TensorFlow classifiers on 16,209 NHATS drawings. The best reached 85% accuracy on 1,800 validation images.</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Papers and presentations</h2>
+      <h2>Selected papers and presentations</h2>
       <ul>
         <li><strong>Panja, T.</strong>, Song, Y., Zhu, K. Spatiotemporal Prediction of Pollen Distribution for Genus <em>Acer</em> Using Autoregressive Machine Learning Approaches. U-M Annual Data Science &amp; AI Summit, 2025. <a href="https://tpanja.github.io/papers/pollen_paper.pdf">PDF</a></li>
-        <li><strong>Panja, T.</strong> Novel Insights into the Role of Turbulent Fluxes and Diabatic Heating in Shaping the Spatio-Temporal Structure of the Hadley Cell. IEEE MIT URTC, 2025. <a href="https://tpanja.github.io/papers/hadley_cell_paper.pdf">PDF</a></li>
+        <li><strong>Panja, T.</strong> Novel Insights into the Role of Turbulent Fluxes and Diabatic Heating in Shaping the Spatio-Temporal Structure of the Hadley Cell. IEEE MIT URTC, 2025. <a href="https://doi.org/10.1109/URTC68753.2025.11533146">DOI</a> <a href="https://tpanja.github.io/papers/hadley_cell_paper.pdf">PDF</a></li>
+        <li><strong>Panja, T.</strong>, Meharia, P. Enhancing Microbial Fuel Cell Performance Prediction and IoT Integration Using Machine Learning and Renewable Energy. Journal of Strategic Innovation and Sustainability, 19(1), 81–90, 2024. <a href="https://doi.org/10.33423/jsis.v19i1.6787">DOI</a></li>
         <li><strong>Panja, T.</strong> Dementia AI: Low-cost mobile app for screening using ML and computer vision. 12th Int’l Conf on Neurology, 2025.</li>
+        <li>Panaitescu, B., Romero, R., … <strong>Panja, T.</strong>, et al. Fetal sex influences the maternal plasma proteome in SARS-CoV-2 including anti-viral response. SMFM abstract 713, Pregnancy, 1(S1), 2025. <a href="https://doi.org/10.1002/pmf2.12028">DOI</a></li>
         <li>Azher, Z. L., et al. (<strong>Panja, T.</strong> fifth of ten authors). Preliminary multimodal deep learning investigation of tumor immune microenvironment cell-type deconvolution for colorectal cancer prognostication. Poster, Pacific Symposium on Biocomputing, 2024. <a href="https://doi.org/10.7490/f1000research.1119682.1">DOI</a></li>
       </ul>
     </section>
@@ -163,11 +167,10 @@
     <section>
       <h2>Awards</h2>
       <ul>
-        <li>U.S. Presidential AI Challenge, Michigan State Winner, 2026</li>
-        <li>US AI Olympiad, Gold, 2025. American Computer Science League, 1st Place Nationally, Senior Division, 2025</li>
+        <li>U.S. Presidential AI Challenge, Michigan State Winner, 2026. USA AI Olympiad, Gold, 2025 (1 of 7 awarded)</li>
+        <li>American Computer Science League, 1st Place Nationally, Senior Division, 2025</li>
         <li>GENIUS Olympiad, Gold in Science &amp; Energy, 2025 (1 of 20 golds from 2,723 projects)</li>
-        <li>National STEM Champion, 2024 and 2025. Stockholm Junior Water Prize, Michigan Winner</li>
-        <li>USNCO National Finalist, three-time USABO Semifinalist, three-time AIME Qualifier</li>
+        <li>National STEM Champion, 2024 and 2025. USNCO National Finalist. Three-time USABO Semifinalist</li>
       </ul>
     </section>
 
@@ -175,8 +178,8 @@
       <h2>Leadership and interests</h2>
       <ul>
         <li>Founder and President, SteamFun4Kids 501(c)(3), 2019–present. Ran 200+ STEM workshops.</li>
-        <li>Chair, GIDAS at miRcore, 2025–2026. Led 100+ chapters and an annual conference with 400+ projects.</li>
-        <li>Double bass: Top 8 in the U.S. and top 16 worldwide, International Society of Bassists youth solo competition, 2025.</li>
+        <li>Chair, GIDAS at miRcore, 2025–2026. Mott AYA Advisory Council, U-M Medicine, 2022–2026.</li>
+        <li>Double bass: Top 8 in the U.S., International Society of Bassists youth solo competition, 2025.</li>
       </ul>
     </section>
   </main>
