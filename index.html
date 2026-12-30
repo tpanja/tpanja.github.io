@@ -1,538 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Tanay Panja - Curriculum Vitae</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tanay Panja</title>
+  <meta name="description" content="Tanay Panja is a Math–Computer Science and PLME student at Brown University building on-device machine learning, reinforcement learning controllers and forecasting models.">
+  <link rel="canonical" href="https://tpanja.github.io/">
+  <meta property="og:title" content="Tanay Panja">
+  <meta property="og:description" content="Machine learning for health and environmental problems.">
+  <meta property="og:image" content="https://tpanja.github.io/profile.jpg">
+  <meta property="og:url" content="https://tpanja.github.io/">
   <style>
-    :root { --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
-
-    /* Base */
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
-    }
-    a, button, input, textarea { -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text; }
-    section { scroll-margin-top: 260px; } /* prevents header overlap on anchor jumps */
-
-    /* Compact collapsible sections */
-    .section-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.25s ease-out, padding 0.2s ease-out;
-    }
-    .section-content.expanded { max-height: 3200px; }
-
-    /* Compact type scale */
-    .cv-section h2 { font-size: 1.1rem; line-height: 1.3rem; }
-    .cv-section h3 { font-size: 1.0rem; line-height: 1.25rem; }
-    .cv-section, .cv-section p, .cv-section li, .cv-section a, .cv-section span {
-      font-size: 0.95rem; line-height: 1.35rem;
-    }
-
-    /* Tighter list rhythm */
-    .cv-section ul, .cv-section ol { margin-top: 0.25rem; margin-bottom: 0.25rem; }
-    .cv-section li { margin-top: 0.15rem; margin-bottom: 0.15rem; }
-
-    /* Small screens: slightly smaller headings */
-    @media (max-width: 640px) {
-      .cv-section h2 { font-size: 1.05rem; }
-      .cv-section h3 { font-size: 0.98rem; }
-    }
-
-    /* Nice print layout */
-    @media print {
-      header, nav, footer { position: static !important; box-shadow: none !important; }
-      a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 0.85em; }
-      .border-b-4 { border-bottom-width: 2px; }
-      .cv-section { break-inside: avoid; }
-      .section-content { max-height: none !important; }
+    :root { --ink:#1c2529; --soft:#566369; --line:#dde3e5; --link:#0b5c86; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#fff; font:17px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif; }
+    a { color:var(--link); text-decoration:none; }
+    a:hover, a:focus-visible { text-decoration:underline; }
+    .wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+    nav { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+    nav .wrap { display:flex; flex-wrap:wrap; gap:4px 20px; padding-top:14px; padding-bottom:14px; font-size:16px; }
+    nav .name { font-weight:600; color:var(--ink); margin-right:auto; }
+    .hero { display:grid; grid-template-columns:1fr 200px; gap:40px; align-items:start; padding-top:44px; }
+    .hero img { width:200px; height:200px; object-fit:cover; object-position:50% 20%; border-radius:50%; }
+    h1 { font-size:36px; line-height:1.15; margin:0 0 14px; font-weight:600; }
+    h2 { font-size:24px; margin:52px 0 6px; padding-bottom:8px; border-bottom:1px solid var(--line); font-weight:600; }
+    h3 { font-size:17px; line-height:1.4; margin:0 0 2px; font-weight:600; }
+    p { margin:0 0 12px; }
+    .links a { margin-right:16px; white-space:nowrap; }
+    .item { display:grid; grid-template-columns:200px 1fr; gap:26px; padding:22px 0; }
+    .item + .item { border-top:1px solid var(--line); }
+    .item > img { width:200px; height:125px; border-radius:4px; }
+    .noimg > div { grid-column:2; }
+    .item p { margin-bottom:6px; }
+    .auth, .venue { color:var(--soft); font-size:16px; }
+    .auth { margin-bottom:0 !important; }
+    .auth strong { color:var(--ink); }
+    .venue { font-style:italic; }
+    summary { cursor:pointer; color:var(--link); font-size:16px; }
+    pre { overflow-x:auto; background:#f3f6f7; padding:12px; border-radius:4px; font-size:13px; line-height:1.45; }
+    .metric { font-weight:600; }
+    .open { background:#f3f6f7; padding:12px 14px; border-radius:4px; }
+    .skills { display:grid; grid-template-columns:auto 1fr; gap:2px 14px; margin:0 0 12px; font-size:16px; }
+    .skills dt { color:var(--soft); }
+    .skills dd { margin:0; }
+    .exp { display:grid; grid-template-columns:130px 1fr; gap:14px; padding:10px 0; }
+    .exp span { color:var(--soft); }
+    .exp p { margin:0; }
+    section { scroll-margin-top:60px; }
+    .awards { list-style:none; margin:14px 0 0; padding:0; }
+    .awards li { display:grid; grid-template-columns:76px 1fr; gap:12px; padding:5px 0; }
+    .awards span { color:var(--soft); font-variant-numeric:tabular-nums; }
+    footer { margin-top:56px; padding:20px 0 36px; color:var(--soft); font-size:15px; border-top:1px solid var(--line); }
+    @media (max-width:640px) {
+      nav .wrap { column-gap:16px; font-size:15px; padding-top:10px; padding-bottom:10px; }
+      nav .name { width:100%; }
+      section { scroll-margin-top:84px; }
+      .exp { grid-template-columns:1fr; gap:0; }
+      .hero { grid-template-columns:1fr; gap:20px; padding-top:28px; }
+      .hero img { order:-1; width:140px; height:140px; }
+      .item { grid-template-columns:1fr; gap:12px; }
+      .item > img { width:100%; max-width:320px; height:190px; }
+      .noimg > div { grid-column:1; }
     }
   </style>
 </head>
-
-<body class="min-h-screen bg-gray-50 text-slate-800 leading-snug">
-  <!-- Header -->
-  <header class="bg-white border-b-4 border-slate-900 shadow-sm sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-1">
-      <div class="flex flex-col sm:flex-row justify-between gap-2 items-start sm:items-center">
-        <div>
-          <h1 class="text-3xl font-bold tracking-tight">TANAY PANJA</h1>
-          <p class="text-slate-500 text-sm mt-0.5">Curriculum Vitae • December 2026</p>
-
-          <div class="mt-2 text-slate-700 space-y-0.5 text-sm">
-           <p>Ann Arbor, MI • USA</p>
-            <div class="flex flex-wrap gap-2">
-              <a href="mailto:tpanja2017@gmail.com" class="hover:text-blue-600 underline">tpanja2017@gmail.com</a>
-              <span>•</span>
-              <a href="https://linkedin.com/in/tanaypanja" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 underline">LinkedIn</a>
-              <span>•</span>
-              <a href="https://github.com/tpanja" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 underline">GitHub</a>
-              <span>•</span>
-<a href="/research/" class="hover:text-blue-600 underline">Research Portfolio</a>
-            </div>
-          </div>
-        </div>
-
-        <img
-          src="https://tpanja.github.io/profile.jpg"
-          alt="Tanay Panja"
-          class="w-44 h-32 rounded-lg object-cover border-2 border-slate-200 shadow-sm mt-1 sm:mt-0"
-          onerror="this.style.display='none';"
-          ondragstart="return false;"
-        />
+<body>
+  <nav><div class="wrap">
+    <a class="name" href="/">Tanay Panja</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="cv.html">CV</a>
+    <a href="mailto:tpanja2017@gmail.com">Email</a>
+  </div></nav>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <h1>Tanay Panja</h1>
+        <p>I build on-device machine learning apps, reinforcement learning controllers for physical hardware, and spatiotemporal forecasting models, mostly for health and environmental problems.</p>
+        <p>I study Math–Computer Science at <a href="https://www.brown.edu">Brown University</a> (PLME, Sc.B./M.D.). I work with Dr. Kai Zhu at the University of Michigan on pollen forecasting.</p>
+        <p class="open"><strong>Open to</strong> summer 2027 internships, research projects and short-term contracts in on-device ML, applied RL, and health or environmental AI. <a href="mailto:tpanja2017@gmail.com">Email me</a></p>
+        <dl class="skills"><dt>Languages</dt><dd>Python, Swift, R, Julia, C++, Java</dd><dt>ML</dt><dd>TensorFlow, Core ML, LightGBM, OpenCV</dd><dt>Platforms</dt><dd>iOS, Raspberry Pi, Arduino, Streamlit, Firebase</dd></dl>
+        <p class="links"><a href="mailto:tpanja2017@gmail.com">Email</a> <a href="cv.pdf">Full CV (PDF)</a> <a href="https://github.com/tpanja">GitHub</a> <a href="https://linkedin.com/in/tanaypanja">LinkedIn</a></p>
       </div>
-    </div>
-
-    <!-- Nav -->
-    <nav class="border-t border-slate-200 bg-slate-50 text-sm">
-      <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap gap-2 justify-center">
-        <a href="#education" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Education</a>
-        <a href="#tests" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Test Scores</a>
-        <a href="#awards" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Awards</a>
-        <a href="#research" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Research</a>
-        <a href="#publications" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Publications</a>
-        <a href="#summer" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Summer</a>
-        <a href="#music" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Music</a>
-        <a href="#leadership" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Leadership</a>
-       
-        
-        <!-- External page on GitHub Pages -->
-    <a href="/research/" class="px-2 py-1 bg-white hover:bg-slate-900 hover:text-white border rounded-md transition">Portfolio</a>
-  </div>
-</nav>
-
-  <!-- Main -->
-  <main class="mx-auto px-3 py-4 space-y-3 sm:max-w-2xl md:max-w-3xl lg:max-w-4xl">
-
-    <!-- Education -->
-    <section id="education" class="cv-section bg-white rounded-lg shadow-sm p-4">
-      <button onclick="toggleSection('education')" class="w-full flex justify-between items-center mb-2">
-        <h2 class="font-bold text-slate-600 uppercase tracking-wide">Education</h2>
-        <span id="education-icon">▼</span>
-      </button>
-
-      <div id="education-content" class="section-content expanded space-y-2"> 
+      <img src="profile.jpg" alt="Portrait of Tanay Panja">
+    </header>
+    <section id="projects">
+      <h2>Projects</h2>
+      <article class="item">
+        <img src="images/fuel-cell-loop.svg" alt="Control loop: sensors feed a DQN agent, which switches the air pump for the fuel cell" loading="lazy" style="object-fit:contain">
         <div>
-          <div class="flex justify-between items-start mb-1 flex-wrap">
-            <h3 class="font-semibold text-slate-700">Brown University, Providence, RI</h3>
-            <span class="text-slate-600 text-sm">2026–2030</span>
-          </div>
-          <p>Sc.B. Mathematics–Computer Science</p>
-          <p class="font-medium">Program in Liberal Medical Education (PLME) — 8-Year Sc.B./M.D., Warren Alpert Medical School</p>
-          <p>Fall 2026 courses: ENGL 0900 (Critical Reading &amp; Writing), Environmental Studies (ENVS), Agentic AI, Introduction to Neurology</p>
+          <h3><a href="https://github.com/tpanja/MFC-RL-Aeration">AI-Controlled Aeration for Microbial Fuel Cells</a></h3>
+          <p class="venue">Python, TensorFlow, keras-rl, Raspberry Pi, Firebase. 2021–2025</p>
+          <p class="metric">+17% average voltage, −33% aeration time over four months of trials</p>
+          <p>A reinforcement learning controller for a physical wastewater fuel cell. Every 60 seconds a DQN with an LSTM layer reads voltage, temperature, humidity and pH, then switches the air pump on or off. Every step runs in real time on hardware, so it had to learn from about 540 steps per run. A Raspberry Pi handles the sensors and pump, and a networked computer runs the agent.</p>
+          <p class="links"><a href="https://github.com/tpanja/MFC-RL-Aeration">Code</a> <a href="https://docs.google.com/presentation/d/1Zvl5ir8ia60k-jQR7TYlaws2qRgMIDYf/preview">Slides</a></p>
         </div>
-
+      </article>
+      <article class="item">
+        <img src="images/bearbus.png" alt="BearBus app icon" loading="lazy" style="object-fit:contain">
         <div>
-          <div class="flex justify-between items-start mb-1 flex-wrap">
-            <h3 class="font-semibold text-slate-700">Huron High School</h3>
-            <span class="text-slate-600 text-sm">2022–2026</span>
-          </div>
-          <p>Ann Arbor, MI • Class of 2026</p>
-          <p class="font-medium">GPA: 4.0/4.0</p>
+          <h3><a href="https://tpanja.github.io/bearbus-site/">BearBus</a></h3>
+          <p class="venue">Swift, iOS</p>
+          <p>An iOS app for live campus shuttle tracking. Arrival times come from a model trained on real shuttle trips. It plans door-to-door routes, detects when you have boarded and alerts you before your stop. Coming soon to the App Store.</p>
+          <p class="links"><a href="https://tpanja.github.io/bearbus-site/">Website</a></p>
         </div>
-
-        <div>
-          <h3 class="font-semibold text-slate-700 mb-1">College Courses</h3>
-          <div class="ml-4 space-y-2">
-            <div>
-              <div class="flex justify-between flex-wrap">
-                <p class="font-medium text-slate-800">University of Michigan • GPA: 4.0/4.0</p>
-                <span class="text-slate-600 text-sm">2023–2026</span>
-              </div>
-              <p>Courses: EAS 549 (Analysis and Modeling of Environmental Data), Applied Linear Algebra, Multivariable Calculus, Differential Equations with Linear Algebra; Winter 2026 – Numerical Analysis</p>
-            </div>
-            <div>
-              <div class="flex justify-between flex-wrap">
-                <p class="font-medium text-slate-800">Washtenaw Community College</p>
-                <span class="text-slate-600 text-sm">Winter 2026</span>
-              </div>
-              <p>Organic Chemistry with Lab</p>
-            </div>
-            <div>
-              <div class="flex justify-between flex-wrap">
-                <p class="font-medium text-slate-800">Eastern Michigan University • GPA: 4.0/4.0</p>
-                <span class="text-slate-600 text-sm">Summer 2024</span>
-              </div>
-              <p>Mechanical Engineering with Sustainability</p>
-            </div>
-            <div>
-              <div class="flex justify-between flex-wrap">
-                <p class="font-medium text-slate-800">Brigham Young University (Independent) • GPA: 4.0/4.0</p>
-                <span class="text-slate-600 text-sm">2023</span>
-              </div>
-              <p>Introduction to Newtonian Mechanics</p>
-            </div>
-          </div>
-        </div>
-
-        <div>
-          <p class="font-medium text-slate-800 mb-0.5">AP Courses Completed (13):</p>
-          <p>Calculus BC, Statistics, Computer Science A, Chemistry, Biology, Environmental Science, Physics E&amp;M, Government, Macroeconomics, Microeconomics, Physics Mechanics, English Language, Spanish</p>
-          <p class="font-medium text-slate-800 mt-1 mb-0.5">Senior Year (2025–26):</p>
-          <p>AP English Literature, AP Psychology, AP Human Geography, Engineering Capstone, IB Physics HL</p>
-        </div>
-      </div>
+      </article>
     </section>
-
-    <!-- Tests -->
-    <section id="tests" class="cv-section bg-white rounded-lg shadow-sm p-4">
-      <button onclick="toggleSection('tests')" class="w-full flex justify-between items-center mb-2">
-        <h2 class="font-bold text-slate-600 uppercase tracking-wide">Test Scores</h2>
-        <span id="tests-icon">▼</span>
-      </button>
-
-      <div id="tests-content" class="section-content expanded space-y-2">
-        <div>
-          <p class="font-semibold text-slate-700">AMC/AIME</p>
-          <p class="ml-4">AMC 12B: 100.5 (2026); AMC 12: 100.5 (2025); AMC 10A: 127.5 (2024, Distinction, Top 1%)</p>
-          <p class="ml-4">2024, 2025, 2026 AIME Qualifier</p>
-          <div class="ml-4 mt-0.5 flex flex-wrap gap-2">
-            <a href="certificates/AMC all awards.pdf" target="_blank" class="text-blue-700 hover:underline inline-flex items-center gap-1">All Awards PDF ↗</a>
-          </div>
-        </div>
-
-        <div>
-          <p class="font-semibold text-slate-700">USNCO (National Finalist)</p>
-          <p class="ml-4">50/60 (2025, 3rd), 47/60 (2024, 2nd), 41/60 (2023, 3rd)</p>
-          <div class="ml-4 mt-0.5 flex flex-wrap gap-2">
-            <a href="certificates/USNCOALLWARD.pdf" target="_blank" class="text-blue-700 hover:underline">All Certificates PDF ↗</a>
-          </div>
-        </div>
-
-        <div>
-          <p class="font-semibold text-slate-700">USABO (3× Semifinalist)</p>
-          <p class="ml-4">Top 250 of 9,700 (2023); Semifinalist (2025, 2026)</p>
-          <div class="ml-4 mt-0.5">
-            <a href="certificates/USABO2023.pdf" target="_blank" class="text-blue-700 hover:underline">Certificate PDF ↗</a>
-          </div>
-        </div>
-
-        <div>
-          <p class="font-semibold text-slate-700">ACSL (1st Nationally)</p>
-          <p class="ml-4">Senior: 48/48 (2024–25, 1st Place Nationally); Bronze Award, International Finals – 3rd of 8,000 participants</p>
-          <p class="ml-4">39/40 (2023–24)</p>
-          <div class="ml-4 mt-0.5">
-            <a href="certificates/acsl_awards.pdf" target="_blank" class="text-blue-700 hover:underline">Certificate ↗</a>
-          </div>
-        </div>
-      </div>
+    <section id="awards">
+      <h2>Selected awards</h2>
+      <ul class="awards">
+        <li><span>2026</span><div>U.S. Presidential AI Challenge, Michigan State Winner</div></li>
+        <li><span>2026</span><div>Best Hardware Hack, HackPrinceton</div></li>
+        <li><span>2025</span><div>US AI Olympiad, Gold</div></li>
+        <li><span>2025</span><div>American Computer Science League, 1st Place Nationally, Senior Division</div></li>
+        <li><span>2025</span><div>GENIUS Olympiad, Gold in Science &amp; Energy (1 of 20 golds from 2,723 projects)</div></li>
+      </ul>
     </section>
-
-    <!-- Awards -->
-    <section id="awards" class="cv-section bg-white rounded-lg shadow-sm p-4">
-      <button onclick="toggleSection('awards')" class="w-full flex justify-between items-center mb-2">
-        <h2 class="font-bold text-slate-600 uppercase tracking-wide">Academic Awards &amp; Recognition</h2>
-        <span id="awards-icon">▼</span>
-      </button>
-
-      <div id="awards-content" class="section-content expanded space-y-3">
-        <div class="grid md:grid-cols-2 gap-3">
-          <div class="space-y-2">
-            <div>
-              <h3 class="font-bold text-slate-700 mb-0.5 uppercase tracking-wide">International/National</h3>
-              <ul class="ml-4 list-disc">
-                <li><strong>US AI Olympiad Gold</strong> (MIT, Top 19, 2025); High Honor Roll &amp; Selected for Finals (2026) <a href="https://www.usaaio.org/_files/ugd/87b792_b15d2e2888514eb0bf975782b0290f5d.pdf" target="_blank" class="text-blue-700 hover:underline">Awardee List ↗</a></li>
-                <li>
-                  <strong>GENIUS Olympiad Gold </strong> — Science &amp; Energy
-                  <a href="certificates/genius certificate.jpg" target="_blank" class="text-blue-700 hover:underline">Certificate ↗</a>
-                   <span class="text-xs text-black">1 of 20 Golds out of 2,723 projects from 70+ countries </span>
-                </li>
-                <li>
-                  <strong>2× National STEM Champion</strong> — Environmental Stewardship,
-                  <span class="text-xs text-black">Top 5% nationally</span>
-                  <div class="ml-4 mt-1 flex flex-wrap gap-2">
-                    <a href="certificates/Stem Champion Depart of Education.jpg" target="_blank" class="text-blue-700 hover:underline">Invitation to present at Washington DC ↗</a>
-                    <span>•</span>
-                    <a href="https://www.prnewswire.com/news-releases/explr-announces-top-student-innovators-named-national-stem-champions-302335311.html" target="_blank" class="text-blue-700 hover:underline">Michigan 2025 Announcement ↗</a>
-                    <span>•</span>
-                    <a href="https://www.prnewswire.com/news-releases/explr-announces-top-student-innovators-named-first-ever-national-stem-champions-302059984.html" target="_blank" class="text-blue-700 hover:underline">Michigan 2024 Announcement ↗</a>
-                  </div>
-                </li>
-                <li><strong>Congressional Innovation Award</strong> (Top 6 of 106 projects)</li>
-                <li><strong>STEM Innovator Award</strong> (Michigan Governor, 2024) <a href="certificates/michigan innovator award.pdf" target="_blank" class="text-blue-700 hover:underline">Certificate ↗</a></li>
-                <li><strong>1st Place – University of Michigan Hackathon</strong> (2026)</li>
-                <li><strong>U.S. Presidential AI Challenge</strong> — State Winner, Michigan (2026)</li>
-                <li><strong>2× Science Bowl Champion</strong> (MI 1st, Nat'l Top 32) <a href="certificates/science bowl.pdf" target="_blank" class="text-blue-700 hover:underline">Certificate ↗</a></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            <div>
-              <h3 class="font-bold text-slate-700 mb-0.5 uppercase tracking-wide">Science and Engineering Fair (SEFMD)</h3>
-              <div class="mt-1 ml-2 flex flex-wrap items-center gap-2 text-sm">
-                <a href="https://www.sefmd.org/Search/ShowDetail.asp?ID=1774&Year=2025" target="_blank" class="text-blue-700 hover:underline">SEFMD 2025 ↗</a>
-                <span>•</span>
-                <a href="https://www.sefmd.org/Search/ShowDetail.asp?ID=2012&Year=2024" target="_blank" class="text-blue-700 hover:underline">SEFMD 2024 ↗</a>
-                <span>•</span>
-                <a href="https://www.sefmd.org/Search/ShowDetail.asp?ID=2161&Year=2023" target="_blank" class="text-blue-700 hover:underline">SEFMD 2023 ↗</a>
-              </div>
-              <ul class="ml-4 list-disc mt-1">
-                <li><strong>US Navy ONR</strong> (1st) <a href="certificates/science fair certificates_Page_4.jpg" target="_blank" class="text-blue-700">↗</a></li>
-                <li><strong>Stockholm Junior Water Prize</strong> (MI Winner)</li>
-                <li><strong>NOAA Award</strong> <a href="certificates/science fair certificates_Page_3.jpg" target="_blank" class="text-blue-700">↗</a></li>
-                <li><strong>Sigma Xi</strong> (1st, UMich)</li>
-                <li><strong>NASA Earth System Science</strong> (1st)</li>
-                <li><strong>Air &amp; Waste Mgmt</strong> <a href="certificates/science fair certificates_Page_6.jpg" target="_blank" class="text-blue-700">↗</a></li>
-                <li><strong>Doetsch Scholarship</strong> ($1,000) <a href="certificates/science fair certificates_Page_5.jpg" target="_blank" class="text-blue-700">↗</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 class="font-bold text-slate-700 mb-0.5 uppercase tracking-wide">Community Service</h3>
-              <ul class="ml-4 list-disc">
-                <li><strong>3× President's Volunteer Gold</strong> (600+ hrs) <a href="certificates/Tanay-Volunteer PVSA award.pdf" target="_blank" class="text-blue-700">↗</a></li>
-              </ul>
-            </div>
-          </div>
+    <section id="research">
+      <h2>Research</h2>
+      <article class="item">
+        <img src="images/pollen-map.jpg" alt="Map of predicted maple pollen levels across the continental United States" loading="lazy" style="object-fit:cover">
+        <div>
+          <h3><a href="papers/pollen_paper.pdf">Spatiotemporal Prediction of Pollen Distribution for Genus <i>Acer</i> Using Autoregressive Machine Learning Approaches</a></h3>
+          <p class="auth"><strong>Tanay Panja</strong>, Yiluan Song, Kai Zhu</p>
+          <p class="venue">U-M Annual Data Science &amp; AI Summit, 2025</p>
+          <p>Compared five classifiers on weather and lagged pollen counts. A neural network did best, about 16 percentage points of F1 above an environmental-only baseline. Kriging turns station predictions into a national map, served in a Streamlit app. A separate R and LightGBM pipeline forecasts 7 days ahead at 15 stations (R² 0.83).</p>
+          <p class="links"><a href="papers/pollen_paper.pdf">Paper (PDF)</a> <a href="https://drive.google.com/file/d/1h2yvQy483khxZDSYDgAPU7YIUDv3iax0/view">Poster</a> <a href="https://github.com/tpanja/pheno-forecast26">7-day forecast code</a></p>
+          <details><summary>BibTeX</summary><pre>@misc{panja2025pollen,
+  title  = {Spatiotemporal Prediction of Pollen Distribution for Genus Acer
+            Using Autoregressive Machine Learning Approaches},
+  author = {Panja, Tanay and Song, Yiluan and Zhu, Kai},
+  year   = {2025},
+  note   = {U-M Annual Data Science and AI Summit}
+}</pre></details>
         </div>
-      </div>
+      </article>
+      <article class="item">
+        <img src="images/hadley-cell.jpg" alt="Two contour plots of modeled Hadley cell temperature" loading="lazy" style="object-fit:cover">
+        <div>
+          <h3><a href="papers/hadley_cell_paper.pdf">Novel Insights into the Role of Turbulent Fluxes and Diabatic Heating in Shaping the Spatio-Temporal Structure of the Hadley Cell</a></h3>
+          <p class="auth"><strong>Tanay Panja</strong></p>
+          <p class="venue">IEEE MIT Undergraduate Research Technology Conference (URTC), 2025</p>
+          <p>A time-dependent solver written in Julia for the circulation that shapes tropical rainfall. It uses finite differences in space and a spectral representation in time, then solves the coupled equations as a matrix system. Stronger diabatic heating led to long-term expansion of the cell.</p>
+          <p class="links"><a href="papers/hadley_cell_paper.pdf">Paper (PDF)</a> <a href="https://drive.google.com/file/d/1kGGJj5Fh-OF3dUpUqj_hiEub_WUU7MEU/view">Poster</a></p>
+          <details><summary>BibTeX</summary><pre>@inproceedings{panja2025hadley,
+  title     = {Novel Insights into the Role of Turbulent Fluxes and Diabatic Heating
+               in Shaping the Spatio-Temporal Structure of the Hadley Cell},
+  author    = {Panja, Tanay},
+  booktitle = {IEEE MIT Undergraduate Research Technology Conference (URTC)},
+  year      = {2025}
+}</pre></details>
+        </div>
+      </article>
+      <article class="item">
+        <img src="images/dementia-ai.jpg" alt="App screens: a photographed clock drawing and its score" loading="lazy" style="object-fit:cover">
+        <div>
+          <h3><a href="https://github.com/tpanja/Dementia-AI">Dementia AI: Low-cost mobile app for screening using ML and computer vision</a></h3>
+          <p class="auth"><strong>Tanay Panja</strong></p>
+          <p class="venue">12th Int'l Conf on Neurology, 2025</p>
+          <p>An iPad app that scores a photographed Clock Drawing Test from 0 to 5 with no network connection. A Create ML classifier sits on Apple’s built-in Vision features, so the model file is only 83 KB. Trained on NHATS clock drawings. A research prototype, not a diagnostic tool.</p>
+          <p class="links"><a href="https://github.com/tpanja/Dementia-AI">Code</a></p>
+        </div>
+      </article>
+      <article class="item noimg">
+        <div>
+          <h3><a href="https://f1000research.com/posters/12-1559">Preliminary multimodal deep learning investigation of tumor immune microenvironment cell-type deconvolution for colorectal cancer prognostication</a></h3>
+          <p class="auth">Zarif L. Azher, Salban Nithilaselvan, Tristan DeVictor, Eric Zhang, <strong>Tanay Panja</strong>, Ji-Qing Chen, Brock Christensen, Lucas Salas, Louis Vaickus, Joshua Levy</p>
+          <p class="venue">Poster, Pacific Symposium on Biocomputing, 2024</p>
+          <p>Uses deep learning on several data types to study tumor cell mix and colorectal cancer prognosis.</p>
+          <p class="links"><a href="https://f1000research.com/posters/12-1559">Poster</a></p>
+        </div>
+      </article>
     </section>
-
-    <!-- Research -->
-    <section id="research" class="cv-section bg-white rounded-lg shadow-sm p-4">
-      <button onclick="toggleSection('research')" class="w-full flex justify-between items-center mb-2">
-        <h2 class="font-bold text-slate-600 uppercase tracking-wide">Research Experience</h2>
-        <span id="research-icon">▼</span>
-      </button>
-
-      <div id="research-content" class="section-content expanded space-y-2">
-        <div>
-          <div class="flex justify-between mb-1 flex-wrap">
-            <h3 class="font-semibold text-slate-700">Environment Science Internship</h3>
-            <span class="text-slate-600 text-sm">2024–Present</span>
-          </div>
-          <p class="italic">Dr. Kai Zhu, SEAS &amp; MIDAS, University of Michigan</p>
-          <p class="mt-0.5">Built ML models for U.S. maple pollen forecasting; deployed Streamlit app; Supported by MIDAS PODS grant</p>
-        </div>
-
-        <div>
-          <div class="flex justify-between mb-1 flex-wrap">
-            <h3 class="font-semibold text-slate-700">Environmental Engineering</h3>
-            <span class="text-slate-600 text-sm">2021–2025</span>
-          </div>
-          <p class="italic">Mrs. Martha Hale &amp; Mr. David Caine, Huron High School</p>
-          <p class="mt-0.5">AI-enabled aeration system for microbial fuel cells in wastewater treatment. Won National STEM Champion, GENIUS Gold, NASA Award</p>
-        </div>
-
-        <div>
-          <div class="flex justify-between mb-1 flex-wrap">
-            <h3 class="font-semibold text-slate-700">Climate Dynamics</h3>
-            <span class="text-slate-600 text-sm">2024–2025</span>
-          </div>
-          <p class="italic">Eojin Kim, Harvard Dept. of Earth &amp; Planetary Sciences</p>
-          <p class="mt-0.5">Hadley Cell modeling using CFD and Julia programming, analyzing turbulent fluxes and diabatic heating</p>
-        </div>
-
-        <div>
-          <div class="flex justify-between mb-1 flex-wrap">
-            <h3 class="font-semibold text-slate-700">Biomedical AI</h3>
-            <span class="text-slate-600 text-sm">2022–2024</span>
-          </div>
-          <p class="italic">Dr. Adi Tarca, Wayne State University</p>
-          <p class="mt-0.5">DREAM Challenges: Placental Clock (Top 5 globally), Preterm Birth Prediction (Rank 7/318). SMFM conference presentation</p>
-        </div>
-      </div>
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="exp"><span>2024–present</span><p><strong>University of Michigan, SEAS and MIDAS.</strong> Machine learning for pollen forecasting with Dr. Kai Zhu.</p></div>
+      <div class="exp"><span>2023–2025</span><p><strong>Dartmouth Geisel, EDIT ML program.</strong> Intern in 2023 and 2024, mentor in 2025. Deep learning for cancer diagnostics in computational pathology.</p></div>
+      <div class="exp"><span>2022–2024</span><p><strong>Wayne State University.</strong> Biomedical AI with Dr. Adi Tarca. Top 5 globally in the DREAM Placental Clock challenge.</p></div>
+      <div class="exp"><span>Summer 2023</span><p><strong>MIT Beaver Works, Medlytics.</strong> Medical image analysis in Python and TensorFlow.</p></div>
+      <p style="margin-top:14px"><a href="cv.html">Full CV, including leadership and all awards</a></p>
     </section>
-
-    <!-- Publications -->
-    <section id="publications" class="cv-section bg-white rounded-lg shadow-sm p-4">
-      <button onclick="toggleSection('publications')" class="w-full flex justify-between items-center mb-2">
-        <h2 class="font-bold text-slate-600 uppercase tracking-wide">Publications &amp; Presentations</h2>
-        <span id="publications-icon">▼</span>
-      </button>
-
-      <div id="publications-content" class="section-content expanded space-y-2">
-        <div>
-          <h3 class="font-semibold text-slate-700 mb-1">Conference Presentations</h3>
-          <ol class="ml-6 list-decimal space-y-1">
-            <li>Panja, T., et al. (2025). Spatiotemporal Prediction of Pollen Distribution for Genus Acer Using Autoregressive ML Models. <em>U-M Annual Data Science &amp; AI Summit</em> <a href="papers/pollen_paper.pdf" target="_blank" class="text-blue-700 hover:underline">PDF ↗</a></li>
-            <li>Panja, T. (2025). Novel insights into turbulent fluxes and diabatic heating in Hadley Cell dynamics. <em>IEEE MIT URTC</em> <a href="papers/hadley_cell_paper.pdf" target="_blank" class="text-blue-700 hover:underline">PDF ↗</a></li>
-            <li>Panja, T. (2025). Dementia AI: Low-cost mobile app for screening using ML and computer vision. <em>12th Int'l Conf on Neurology</em></li>
-            <li>Panja, T., et al. (2024). Deep learning in tumor microenvironment. <em>Pacific Symposium on Biocomputing</em>. DOI: 10.7490/f1000research.1119682.1</li>
-          </ol>
-        </div>
-
-      </div>
+    <section id="outside">
+      <h2>Outside of work</h2>
+      <p style="margin-top:14px">I play double bass, land airplanes in a flight simulator, and love travelling and hiking.</p>
     </section>
-
-    <!-- Summer -->
-    <section id="summer" class="cv-section bg-white rounded-lg shadow-sm p-4">
-      <button onclick="toggleSection('summer')" class="w-full flex justify-between items-center mb-2">
-        <h2 class="font-bold text-slate-600 uppercase tracking-wide">Summer Activities</h2>
-        <span id="summer-icon">▼</span>
-      </button>
-
-      <div id="summer-content" class="section-content expanded space-y-2">
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">Michigan Math &amp; Science Scholars (MMSS)</p>
-            <span class="text-slate-600 text-sm">Summer 2024</span>
-          </div>
-          <p>Ecological and micrometeorological instrumentation research</p>
-          <a href="certificates/mmss.pdf" target="_blank" class="text-blue-700 hover:underline">Certificate ↗</a>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">Internship at Dartmouth Geisel EDIT ML Program</p>
-            <span class="text-slate-600 text-sm">2023–2025</span>
-          </div>
-          <p class="italic">EDIT AI Mentor (2025) and EDIT AI Intern (2023, 2024)</p>
-          <p>Multimodal AI for clinical applications: developed deep learning models for cancer diagnostics using computational pathology. Projects: Multimodal Deep Learning for Colorectal Cancer Survival Analysis; Ranking Urothelial Cells by Malignancy Using Multiple Instance Learning. 2 EDIT conference presentations</p>
-          <a href="https://ben-m-7.github.io/editai_internship/mentors/" target="_blank" class="text-blue-700 hover:underline">Program Info ↗</a>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">MIT Beaver Works Medlytics</p>
-            <span class="text-slate-600 text-sm">Summer 2023</span>
-          </div>
-          <p>ML pipeline for medical image analysis using Python/TensorFlow</p>
-          <a href="certificates/Medlytics_Tanay_Panja.jpg" target="_blank" class="text-blue-700 hover:underline">Certificate ↗</a>
-        </div>
-
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">Assistant, Family Rental Property Business</p>
-            <span class="text-slate-600 text-sm">2022–2025</span>
-          </div>
-          <p>Assisted in managing Airbnb and rental properties, supporting daily operations and guest services for a family-owned business.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Music -->
-    <section id="music" class="cv-section bg-white rounded-lg shadow-sm p-4">
-      <button onclick="toggleSection('music')" class="w-full flex justify-between items-center mb-2">
-        <h2 class="font-bold text-slate-600 uppercase tracking-wide">Music: Double Bass</h2>
-        <span id="music-icon">▼</span>
-      </button>
-
-      <div id="music-content" class="section-content expanded space-y-2">
-        <div>
-          <p class="font-semibold text-slate-700 mb-0.5">Performance Experience</p>
-          <p><strong>Huron Symphony Orchestra</strong> (2022–2026): Member, Section Leader &amp; Principal Double Bass (2024–2026), Mentorship Coordinator (2025–2026). Mentored younger musicians and led sectionals.</p>
-        </div>
-
-
-        <div>
-          <p class="font-semibold text-slate-700 mb-0.5">Competition Results</p>
-          <ul class="ml-4 list-disc">
-            <li><strong>2025 International Society of Bassists (ISB) Double Bass Youth Solo Competition Semifinalist</strong> — Top 8 USA &amp; Top 16 Worldwide, ISB Convention, Florida State University College of Music</li>
-            <li><strong>2025 Third Prize, ENKOR International Music Competition, Strings Division</strong>
-              <a href="certificates/Tanay Panja_Enkore strings.pdf" target="_blank" class="text-blue-700 hover:underline ml-2">Certificate ↗</a>
-            </li>
-            <li><strong>Michigan State Solo &amp; Ensemble Festival:</strong> Multiple Division 1 ratings (98/100)</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="font-bold text-slate-700 mb-0.5 uppercase tracking-wide">Music Awards</h3>
-          <ul class="ml-4 list-disc">
-            <li><strong>4× MI All-State Orchestra</strong> (1st Chair 2021–22)</li>
-            <li><strong>MSBOA Outstanding Chamber Ensemble</strong></li>
-            <li><strong>MSBOA Strings Honors Ensemble</strong></li>
-          </ul>
-        </div>
-
-        <div class="pt-1">
-          <a href="certificates/spring honors.jpg" target="_blank" class="text-blue-700 hover:underline">Spring Honors Certificate ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Leadership -->
-    <section id="leadership" class="cv-section bg-white rounded-lg shadow-sm p-4">
-      <button onclick="toggleSection('leadership')" class="w-full flex justify-between items-center mb-2">
-        <h2 class="font-bold text-slate-600 uppercase tracking-wide">Leadership &amp; Service</h2>
-        <span id="leadership-icon">▼</span>
-      </button>
-
-      <div id="leadership-content" class="section-content expanded space-y-2">
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">GIDAS Research Club–miRcore</p>
-            <span class="text-slate-600 text-sm">2023–Present</span>
-          </div>
-          <p>Chair (2025–26), Vice Chair (2024–25). Led 100+ chapters globally, organized annual conference (400+ projects), raised $10,000+</p>
-          <a href="https://www.mircore.org/gidas/" target="_blank" class="text-blue-700 hover:underline">Program Info ↗</a>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">Founder &amp; President, SteamFun4Kids 501(c)(3)</p>
-            <span class="text-slate-600 text-sm">2019–Present</span>
-          </div>
-          <p>200+ STEM workshops, raised $3,100+ for Title I schools, led robotics teams to regional wins</p>
-          <a href="https://news.a2schools.org/king-elementary-students-shine-in-robotics-competition-at-first-lego-league-competition/" target="_blank" class="text-blue-700 hover:underline">News Article ↗</a>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">National STEM Festival Student Council</p>
-            <span class="text-slate-600 text-sm">2024–2025</span>
-          </div>
-          <p>Presented to 2,300+ attendees, selected to shape festival programming</p>
-          <a href="https://www.linkedin.com/posts/jenny-buccos_stem-explr-studentvoice-activity-7227289994430713857-O9iO?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAADV5scwBg23TxwZj4zdxJ0LrxaVZ76cHtFY" target="_blank" class="text-blue-700 hover:underline">LinkedIn post ↗</a>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">US AI Olympiad Ambassador</p>
-            <span class="text-slate-600 text-sm">2025–Present</span>
-          </div>
-          <p>Conducted AI fundamentals training programs</p>
-          <a href="https://www.usaaio.org/ambassadors" target="_blank" class="text-blue-700 hover:underline">List ↗</a>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">National Science Bowl Team Captain</p>
-            <span class="text-slate-600 text-sm">2023–2026</span>
-          </div>
-          <p>MI Champions (2023, 2024), National Top 32 (2023), Captain (2025, 2026)</p>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">President, Huron Biology &amp; GIDAS Research Club</p>
-            <span class="text-slate-600 text-sm">2024–2025</span>
-          </div>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">JV Tennis Team Captain</p>
-            <span class="text-slate-600 text-sm">2022–2026</span>
-          </div>
-        </div>
-
-        <div>
-          <div class="flex justify-between flex-wrap">
-            <p class="font-semibold text-slate-700">AYA Mott Advisory Council, UM Medicine</p>
-            <span class="text-slate-600 text-sm">2022–2026</span>
-          </div>
-          <p>Youth perspective on healthcare initiatives</p>
-        </div>
-      </div>
-    </section>
+    <footer>© 2026 Tanay Panja. Last updated December 2026.</footer>
   </main>
-
-  <!-- Footer -->
-  <footer class="bg-slate-900 text-white py-4 mt-6">
-    <div class="max-w-6xl mx-auto px-6 text-center text-sm">
-      <p>© 2026 Tanay Panja • US Citizen • All rights reserved</p>
-    </div>
-  </footer>
-
-  <!-- Toggle -->
-  <script>
-    function toggleSection(sectionId) {
-      const content = document.getElementById(sectionId + '-content');
+</body>
+</html>
