@@ -84,7 +84,7 @@
         <p>I build mobile apps with on-device machine learning, reinforcement learning controllers for physical hardware, and spatiotemporal forecasting models, mostly for health and environmental problems.</p>
         <p>I study Applied Mathematics–Computer Science and Health and Human Biology at <a href="https://www.brown.edu">Brown University</a> (PLME, Sc.B./M.D.), and I am a nationally registered EMT (NREMT). I have worked with Dr. Kai Zhu at the University of Michigan on pollen forecasting.</p>
         <p class="open"><strong>Open to</strong> summer 2027 internships, research projects and short-term contracts in on-device ML, applied RL, and health or environmental AI. <a href="mailto:tpanja2017@gmail.com">Email me</a></p>
-        <dl class="skills"><dt>Languages</dt><dd>Python, Swift, Kotlin, C++, R, Julia, TypeScript, Java</dd><dt>ML</dt><dd>TensorFlow, PyTorch, Core ML, LightGBM, XGBoost, OpenCV</dd><dt>Platforms</dt><dd>iOS, Android, Raspberry Pi, Arduino, FastAPI, Streamlit</dd></dl>
+        <dl class="skills"><dt>Languages</dt><dd>Python, Swift, Kotlin, C++, TypeScript, SQL, R, Julia, Java</dd><dt>ML</dt><dd>TensorFlow, PyTorch, Core ML, LightGBM, XGBoost, OpenCV</dd><dt>Platforms</dt><dd>iOS, Android, Raspberry Pi, Arduino, Docker, FastAPI, Streamlit</dd></dl>
         <p class="links"><a href="mailto:tpanja2017@gmail.com">Email</a> <a href="cv.pdf">Full CV (PDF)</a> <a href="https://github.com/tpanja">GitHub</a> <a href="https://linkedin.com/in/tanaypanja">LinkedIn</a> <a href="https://scholar.google.com/citations?user=SWyav90AAAAJ">Google Scholar</a></p>
       </div>
       <img src="profile.jpg" alt="Portrait of Tanay Panja">
@@ -95,9 +95,9 @@
         <img src="images/bearbus.png" alt="BearBus app icon" loading="lazy" style="object-fit:contain">
         <div>
           <h3><a href="https://apps.apple.com/us/app/bearbus/id6816175995">BearBus</a></h3>
-          <p class="venue">Swift, Kotlin, Python. iOS and Android</p>
+          <p class="venue">Swift, Python. iOS</p>
           <p class="metric">2.0-minute average arrival error, against 4.6 for the official app. 500+ downloads</p>
-          <p>Live shuttle tracking for Brown, with door-to-door directions and an alert before your stop. A gradient-boosted arrival model trained on 2.9M rows runs on the phone itself, with no server. The Swift and Kotlin versions match the Python original to 1e-9.</p>
+          <p>Live shuttle tracking for Brown, with door-to-door directions and an alert before your stop. A gradient-boosted arrival model trained on 2.9M rows runs on the phone itself, with no server. The Swift version matches the Python original to 1e-9.</p>
           <p class="links"><a href="https://apps.apple.com/us/app/bearbus/id6816175995">App Store</a> <a href="https://tpanja.github.io/bearbus-site/">Website</a></p>
         </div>
       </article>
@@ -108,6 +108,7 @@
           <p class="venue">ESP32-S3, Arduino C++, SwiftUI, Core Bluetooth. Team of four</p>
           <p class="metric">Best Hardware Hack, HackPrinceton 2026</p>
           <p>A throat band for people with ALS whose speech is hard to understand. A contact microphone and two piezo sensors stream over Bluetooth to an iPhone app, which recognizes the phrase and says it in the user’s own voice. It also tracks 14 speech measures over time. A hackathon prototype, not yet tested with patients.</p>
+          <p><strong>My part:</strong> the C++ sensor firmware, which streams 10 ms frames over custom Bluetooth, and the real-time speech recognizer.</p>
           <p class="links"><a href="https://devpost.com/software/fonos-a-throat-band-so-people-with-als-can-be-understood">Devpost</a></p>
         </div>
       </article>
@@ -127,9 +128,9 @@
       <ul class="awards">
         <li><span>2026</span><div>U.S. Presidential AI Challenge, Michigan State Winner</div></li>
         <li><span>2026</span><div>Best Hardware Hack, HackPrinceton</div></li>
-        <li><span>2025</span><div>USA AI Olympiad, Gold (1 of 7 awarded)</div></li>
-        <li><span>2025</span><div>American Computer Science League, 1st Place Nationally, Senior Division</div></li>
-        <li><span>2025</span><div>GENIUS Olympiad, Gold in Science &amp; Energy (1 of 20 golds from 2,723 projects)</div></li>
+        <li><span>2025</span><div>USA AI Olympiad, Gold (1 of 7 awarded) <a href="https://www.usaaio.org/_files/ugd/87b792_b15d2e2888514eb0bf975782b0290f5d.pdf">Award list</a></div></li>
+        <li><span>2025</span><div>American Computer Science League, perfect 2024–25 season score (48/48). Bronze Medal at the 2023 ACSL Finals <a href="certificates/acsl_awards_Page_2.jpg">Certificate</a></div></li>
+        <li><span>2025</span><div>GENIUS Olympiad, Gold in Science &amp; Energy (1 of 20 golds from 2,723 projects) <a href="certificates/genius%20certificate.jpg">Certificate</a></div></li>
       </ul>
     </section>
     <section id="research">
@@ -140,7 +141,7 @@
           <h3><a href="papers/pollen_paper.pdf">Spatiotemporal Prediction of Pollen Distribution for Genus <i>Acer</i> Using Autoregressive Machine Learning Approaches</a></h3>
           <p class="auth"><strong>Tanay Panja</strong>, Yiluan Song, Kai Zhu</p>
           <p class="venue">U-M Annual Data Science &amp; AI Summit, 2025</p>
-          <p>Compared five classifiers on weather and lagged pollen counts. A neural network did best, about 16 percentage points of F1 above an environmental-only baseline. Kriging turns station predictions into a national map, served in a Streamlit app. A separate R and LightGBM pipeline forecasts 7 days ahead at 15 stations (R² 0.83).</p>
+          <p>Compared five classifiers on weather and lagged pollen counts. A neural network did best, about 16 percentage points of F1 above an environmental-only baseline. Kriging turns station predictions into a national map, served in a Streamlit app. A separate R and LightGBM pipeline forecasts 7 days ahead at 15 stations (R² 0.83 on five held-out years, against 0.59 for a persistence baseline).</p>
           <p class="links"><a href="papers/pollen_paper.pdf">Paper (PDF)</a> <a href="https://drive.google.com/file/d/1h2yvQy483khxZDSYDgAPU7YIUDv3iax0/view">Poster</a> <a href="https://github.com/tpanja/pheno-forecast26">7-day forecast code</a></p>
           <details><summary>BibTeX</summary><pre>@misc{panja2025pollen,
   title  = {Spatiotemporal Prediction of Pollen Distribution for Genus Acer
