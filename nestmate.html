@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How NestMateAI works | Tanay Panja</title>
+  <meta name="description" content="How NestMateAI matches University of Michigan students with roommates and off-campus housing, using a lifestyle quiz, calendar locations and Gemma 3 27B.">
+  <link rel="canonical" href="https://tpanja.github.io/nestmate.html">
+  <style>
+    :root { --ink:#1c2529; --soft:#566369; --line:#c9d2d5; --link:#0b5c86; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fff; font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif; }
+    a { color:var(--link); text-decoration:none; }
+    a:hover, a:focus-visible { text-decoration:underline; }
+    .page { max-width:820px; margin:0 auto; padding:0 20px 48px; }
+    nav { max-width:820px; margin:0 auto; padding:14px 20px; display:flex; gap:20px; }
+    h1 { font-size:32px; line-height:1.15; margin:20px 0 4px; font-weight:600; }
+    .contact { margin:0; color:var(--soft); }
+    .contact a { margin-right:14px; }
+    h2 { font-size:18px; margin:26px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); font-weight:600; color:var(--link); }
+    .entry { margin:0 0 12px; }
+    .head { display:flex; justify-content:space-between; gap:16px; }
+    .head h3 { font-size:16px; line-height:1.5; margin:0; font-weight:600; }
+    .head span { color:var(--soft); white-space:nowrap; }
+    .sub { margin:0; color:var(--soft); }
+    ul { margin:3px 0 0; padding-left:18px; }
+    li { margin:2px 0; }
+    p { margin:0 0 4px; }
+    dl { display:grid; grid-template-columns:110px 1fr; gap:3px 12px; margin:0; }
+    dt { font-weight:600; }
+    dd { margin:0; }
+    @media (max-width:600px) {
+      .head { flex-wrap:wrap; gap:0 12px; }
+      dl { grid-template-columns:1fr; gap:0; }
+      dd { margin-bottom:6px; }
+    }
+    @page { size:Letter; margin:0.5in 0.65in; }
+    @media print {
+      nav { display:none; }
+      body { font-size:10.5pt; line-height:1.32; }
+      .page { max-width:none; padding:0; }
+      h1 { font-size:21pt; margin-top:0; }
+      h2 { font-size:12pt; margin:9pt 0 4pt; padding-bottom:2pt; break-after:avoid; }
+      .head h3 { font-size:10.5pt; line-height:1.36; }
+      .entry { margin-bottom:6pt; break-inside:avoid; }
+      li { margin:1pt 0; }
+    }
+    main p, main li { max-width:68ch; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Home</a> <a href="https://nestmateai.com/">NestMateAI website</a></nav>
+  <main class="page">
+    <h1>How NestMateAI works</h1>
+    <p class="contact">Co-built by Tanay Panja and Matthew Zhang. 1st of 28 teams at a U-M AI hackathon, 2026.</p>
+
+    <h2>The problem</h2>
+    <p>Many University of Michigan students look for off-campus housing after their first year. They often rely on social media posts, word of mouth and shared spreadsheets, which say little about whether roommates will get along. NestMateAI puts the housing search and roommate matching in one place.</p>
+
+    <h2>Roommate matching</h2>
+    <p>Students answer 10 lifestyle questions on a 1 to 4 scale, covering things like sleep schedule, cleanliness and social habits. Compatibility is the Manhattan distance between two sets of answers, turned into a percentage. The score is plain arithmetic, so it is fast and repeatable. An LLM then explains it, describing where two people are alike and where they differ.</p>
+
+    <h2>Finding the right area</h2>
+    <ul>
+      <li>Google Calendar and ICS events show where a student spends the week.</li>
+      <li>Events are weighted by type: classes 3, study 2, and clubs, gym and everything else 1. The weighted center is the ideal place to live.</li>
+      <li>A circle around that center covers about two thirds of the student’s activities. Listings score lower the farther they are from the center.</li>
+    </ul>
+
+    <h2>Filling in missing class locations</h2>
+    <p>Calendar entries often hold only a course code. NestMateAI extracts the code, resolves short subject names (CS becomes CSE), matches it to course registrar data, and uses the day and time to find the building.</p>
+
+    <h2>Ranking listings with an LLM</h2>
+    <p>Gemma 3 27B scores each listing from 0 to 100 using the student’s preferences, roommate compatibility, location, listing features and budget. It returns the score with a written explanation of why the listing fits.</p>
+
+    <h2>Built with</h2>
+    <dl>
+      <dt>AI</dt><dd>Google Gemma 3 27B</dd>
+      <dt>Frontend</dt><dd>Next.js, TypeScript, Tailwind CSS, Leaflet</dd>
+      <dt>Backend</dt><dd>Python, FastAPI, Pydantic</dd>
+      <dt>Data</dt><dd>Supabase, OpenStreetMap, Google Calendar API, U-M course registrar data</dd>
+    </dl>
+    <p style="margin-top:20px">NestMateAI is independent of the University of Michigan.</p>
+  </main>
+</body>
+</html>
